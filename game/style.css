@@ -1,0 +1,27 @@
+/* Lanternmere Atlas shell: one full-window canvas, no page scroll. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  background: #14202e;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+#stage {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: radial-gradient(120% 90% at 50% 0%, #27455e 0%, #14202e 62%, #0b141f 100%);
+}
+#world {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+  cursor: crosshair;
+}
+#hint {
+  position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+  color: #f3e5c3; background: rgba(16, 28, 40, .72);
+  border: 1px solid rgba(243, 229, 195, .35); border-radius: 999px;
+  padding: 5px 16px; font-size: 13px; letter-spacing: .02em;
+  pointer-events: none; white-space: nowrap;
+}
+@media (max-width: 900px) { #hint { display: none; } }
